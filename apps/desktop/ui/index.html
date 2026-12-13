@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Singalong</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="console" aria-label="Singalong vocal monitor">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span>
+          </span>
+          <h1 class="brand-name">Singalong</h1>
+        </div>
+
+        <div id="latency-badge" class="latency-pill" data-state="idle" title="Estimated software audio buffer latency">
+          <span class="latency-dot" aria-hidden="true"></span>
+          <span id="latency-text">Standby</span>
+        </div>
+      </header>
+
+      <section class="deck-hero" aria-label="Monitor switch and live meters">
+        <button
+          id="power-btn"
+          type="button"
+          class="power-switch"
+          aria-pressed="false"
+        >
+          <span class="power-lamp" aria-hidden="true"></span>
+          <span class="power-copy">
+            <span id="power-title" class="power-title">Start monitoring</span>
+            <span id="power-hint" class="power-hint">Press Space or click to hear your voice</span>
+          </span>
+        </button>
+
+        <div class="meter-well" aria-label="Live input and output level meters">
+          <div class="meter-row">
+            <span class="meter-label">Mic</span>
+            <div class="meter-track">
+              <div id="in-bar" class="meter-fill"></div>
+              <div id="in-peak" class="meter-peak"></div>
+            </div>
+            <output id="in-db" class="meter-db">-60 dB</output>
+          </div>
+          <div class="meter-row">
+            <span class="meter-label">Out</span>
+            <div class="meter-track">
+              <div id="out-bar" class="meter-fill"></div>
+              <div id="out-peak" class="meter-peak"></div>
+            </div>
+            <output id="out-db" class="meter-db">-60 dB</output>
+          </div>
+          <div class="meter-footer">
+            <span id="stream-meta" class="stream-meta">Ready · 48 kHz</span>
+            <span id="clip-led" class="clip-led" data-hot="false">Limiter</span>
+          </div>
+        </div>
+      </section>
+
+      <div id="advisory" class="advisory" hidden role="status" aria-live="polite"></div>
+
+      <section class="panel" aria-labelledby="presets-heading">
+        <div class="panel-head">
+          <h2 id="presets-heading" class="panel-title">Room presets</h2>
+          <label class="polish-toggle" title="High-pass filter, optical vocal leveling, and studio presence EQ">
+            <input id="polish-checkbox" type="checkbox" checked />
+            <span class="toggle-track" aria-hidden="true"><span class="toggle-thumb"></span></span>
+            <span>Vocal polish</span>
+          </label>
+        </div>
+
+        <div class="preset-grid" role="group" aria-label="Vocal room presets">
+          <button type="button" class="preset-pad" data-preset="studio_booth" aria-pressed="true">
+            <span class="pad-led" aria-hidden="true"></span>
+            <span class="pad-name">Studio Booth</span>
+            <span class="pad-desc">Tight &amp; upfront</span>
+          </button>
+          <button type="button" class="preset-pad" data-preset="acappella_room" aria-pressed="false">
+            <span class="pad-led" aria-hidden="true"></span>
+            <span class="pad-name">A Cappella</span>
+            <span class="pad-desc">Warm live wood</span>
+          </button>
+          <button type="button" class="preset-pad" data-preset="concert_hall" aria-pressed="false">
+            <span class="pad-led" aria-hidden="true"></span>
+            <span class="pad-name">Concert Hall</span>
+            <span class="pad-desc">Wide stage tail</span>
+          </button>
+          <button type="button" class="preset-pad" data-preset="raw_direct" aria-pressed="false">
+            <span class="pad-led" aria-hidden="true"></span>
+            <span class="pad-name">Raw Direct</span>
+            <span class="pad-desc">Zero color, dry</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="controls-heading">
+        <h2 id="controls-heading" class="panel-title">Mix controls</h2>
+
+        <div class="fader-stack">
+          <div class="fader-group">
+            <div class="fader-head">
+              <label for="voice-gain" class="fader-label">Voice level</label>
+              <output id="voice-gain-val" for="voice-gain" class="fader-val">+1.5 dB</output>
+            </div>
+            <input
+              id="voice-gain"
+              class="fader"
+              type="range"
+              min="-18"
+              max="12"
+              step="0.5"
+              value="1.5"
+            />
+          </div>
+
+          <div class="fader-group">
+            <div class="fader-head">
+              <label for="reverb-mix" class="fader-label">Room blend</label>
+              <output id="reverb-mix-val" for="reverb-mix" class="fader-val">18%</output>
+            </div>
+            <input
+              id="reverb-mix"
+              class="fader"
+              type="range"
+              min="0"
+              max="70"
+              step="1"
+              value="18"
+            />
+          </div>
+
+          <div class="fader-group">
+            <div class="fader-head">
+              <label for="gate-thresh" class="fader-label">Noise gate</label>
+              <output id="gate-thresh-val" for="gate-thresh" class="fader-val">-48 dB</output>
+            </div>
+            <input
+              id="gate-thresh"
+              class="fader"
+              type="range"
+              min="-65"
+              max="-20"
+              step="1"
+              value="-48"
+            />
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="routing-heading">
+        <div class="panel-head">
+          <h2 id="routing-heading" class="panel-title">Audio routing</h2>
+          <button id="refresh-devices" type="button" class="text-btn">Refresh</button>
+        </div>
+
+        <div class="routing-stack">
+          <label class="device-row">
+            <span class="device-label">Microphone</span>
+            <select id="input-select" class="device-select"></select>
+          </label>
+          <label class="device-row">
+            <span class="device-label">Headphones</span>
+            <select id="output-select" class="device-select"></select>
+          </label>
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js" defer></script>
+  </body>
+</html>

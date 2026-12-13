@@ -1,0 +1,12 @@
+[package]
+name = "singalong-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Real-time low-latency vocal monitoring engine and DSP chain"
+
+[dependencies]
+cpal = "0.15"
+rtrb = "0.3"
+serde = { version = "1", features = ["derive"] }
+thiserror = "2"

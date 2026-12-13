@@ -1,0 +1,15 @@
+[package]
+name = "singalong-desktop"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Singalong desktop app — real-time vocal monitor sidecar"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+singalong-core = { path = "../../crates/singalong-core" }
+tauri = { version = "2", features = [] }

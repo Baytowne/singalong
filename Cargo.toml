@@ -1,0 +1,17 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/singalong-core",
+    "apps/desktop",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+repository = "https://github.com/Baytowne/singalong"
+description = "Low-latency real-time vocal monitor sidecar in Rust"
+
+# Keep real-time DSP optimized even during `cargo run` debug builds.
+[profile.dev.package.singalong-core]
+opt-level = 3

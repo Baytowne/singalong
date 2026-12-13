@@ -1,0 +1,10 @@
+/target
+**/target
+apps/desktop/gen/schemas/
+Cargo.lock
+*.pdb
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
